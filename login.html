@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+        <h2>Login</h2>
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        <div class="flash">{{ messages[0] }}</div>
+        {% endif %}
+        {% endwith %}
+        <form method="POST" action="{{ url_for['login'] }}">
+            <input type="text" name="username" placeholder="Enter unsername" required><br>
+            <input type="password" name="password" placeholder="Enter password" required><br>
+            <button type="submit">Login</button>
+        </form>
+        <a href="{{ url_for('register') }}">Are you new here? Register here</a>
+    </div>
+</body>
+</html>
